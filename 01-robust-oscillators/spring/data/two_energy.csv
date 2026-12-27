@@ -1,0 +1,13 @@
+type,equal_command_energy,win,win20,n
+two_um,False,3689,10,44466
+two_um,True,8076,1210,44466
+two_60,False,2171,0,44466
+two_60,True,4704,72,44466
+two_65,False,2016,0,44466
+two_65,True,4105,15,44466
+two_70,False,2019,0,44466
+two_70,True,4039,15,44466
+two_75,False,2217,0,44466
+two_75,True,4576,80,44466
+max,False,2013,0,44466
+max,True,4039,15,44466

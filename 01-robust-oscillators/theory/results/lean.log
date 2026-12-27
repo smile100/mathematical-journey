@@ -1,0 +1,238 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Unequal
+'Unequal.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unequal.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unequal.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unequal.exact_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unequal.exact_pair4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Kernel
+'Kernel.cubic_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.aux_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gain
+'Gain.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain.no_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain.score_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain.robust_bipolar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Obstruction
+'Obstruction.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.coef_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.physical_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.accuracy_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.no_uniform_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Convolution
+'Convolution.bounded_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convolution.response_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convolution.no_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OneSign
+'OneSign.impulse_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSign.impulse_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSign.strong_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSign.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSign.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Critical
+'Critical.ratio_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.one_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Critical.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Alias
+'Alias.frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alias.prefix_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alias.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alias.common_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alias.lift_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alias.lift_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alias.physical_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Floor
+'Floor.frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor.prefix_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor.impulse_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor.common_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor.lift_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor.physical_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor.accuracy_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Varying
+'Varying.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Varying.integrable_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Varying.fixed_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Boundary
+'Boundary.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Curvature
+'Rate.slope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.delta_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.slope_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Speed
+'Rate.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.slope_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Clip
+'Clip.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weighted
+'Weighted.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.window_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.window_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RateBase
+'Rate.field_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.field_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.energy_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Profile
+'Rate.delta_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.secant_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.delta_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.masking' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Physical
+'Physical.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physical.unforced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physical.alias_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physical.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Amp
+'Rate.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lower
+'Rate.narrow_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper
+Try this: ring_nf
+'Rate.strong_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.convex_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Threshold
+'Rate.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.equal_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.value_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Numeric
+'Numeric.threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Numeric.cutoff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Example
+'Example.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Example.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Example.zoom_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Noise
+'Noise.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noise.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noise.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noise.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noise.terminal_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoiseShell
+'NoiseShell.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseShell.value_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseShell.all_frame_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Horizon
+'Rate.delay_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.delay_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Law.restrict_relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.levels_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.value_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.uncertainty_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Readout
+'Readout.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.sensor_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.example_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PeakTwo
+'PeakTwo.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Attain
+'Attain.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attain.at_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attain.separates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attain.all_frame_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attain.physical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mass
+'Mass.b_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mass.c_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mass.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mass.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ArcDefs
+Checking Arc
+'Arc.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arc.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arc.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CapRoot
+'Solve.at_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Branch
+'Solve.strict_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.inner_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.end_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cross
+'Cross.exists_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.exists_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LastZero
+'LastZero.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Witness
+'Witness.exists_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Witness.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Saddle
+'Saddle.legal_pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saddle.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saddle.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saddle.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Formula
+'Formula.moment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formula.drive_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formula.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Balanced
+'Balanced.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Envelope
+'Envelope.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Counter
+'Counter.not_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Contact
+'Solve.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Select
+'Solve.choose_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.zero_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Realize
+'Solve.contact_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.one_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Optimal
+'Optimal.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optimal.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optimal.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optimal.one_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optimal.stop_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadoutPulse
+'ReadoutPulse.best_sensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NullBound
+'NullBound.null_pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullBound.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullBound.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullBound.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullBound.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Saturation
+'Saturation.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.pulse_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Energy
+'Energy.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Energy.one_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Energy.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Energy.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hold
+'Hold.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hold.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hold.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]

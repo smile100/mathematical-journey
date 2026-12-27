@@ -1,0 +1,38 @@
+group 0 finished 56 comparisons
+group 1 finished 112 comparisons
+group 2 finished 168 comparisons
+max reconstruction gap 5.2909066017292616e-17 max equality error 7.402932433731025e-17
+256 Counter({'full_capped': 21, 'early_capped': 15, 'unipolar': 15, 'full_balanced': 15, 'early_balanced': 12, 'hidden': 6})
+positive 78 zero 6 max relative grid deviation 0.0005270751722594088
+null min,median,max, <.95, <.999, zero 0.0 0.6265316645917334 1.0000000000000226 51 51 3
+unipolar min,median,max, <.95, <.999, zero 0.0 0.9695634432846196 0.9999999929489242 36 51 18
+constant min,median,max, <.95, <.999, zero 0.0 0.0 0.9995707979231679 54 66 42
+reference min,median,max, <.95, <.999, zero 0.0 0.5085721881545973 0.9997707250767439 58 77 15
+frozen min,median,max, <.95, <.999, zero 0.0 0.9987713913903644 0.9999999859040115 27 39 15
+menu min,median,max, <.95, <.999, zero 0.7565044019262432 0.9999987050802033 1.0000000000000226 6 18 0
+sample min,median,max, <.95, <.999, zero 0.0 0.9999990102900542 1.0000000000000007 11 25 1
+average min,median,max, <.95, <.999, zero 0.9996753365659151 0.999994289854415 0.9999999929489242 0 0 0
+frac 0.02 12 median normalized by free 0.498071 0.999915 0.999477 0.498096 0.999822 0.999995 1.0 1.0
+frac 0.1 12 median normalized by free 0.485976 0.99751 0.984547 0.485063 0.994711 0.999869 1.0 0.999999
+frac 0.25 12 median normalized by free 0.519909 0.978427 0.863949 0.518201 0.952556 0.998842 1.0 0.999998
+frac 0.5 12 median normalized by free 0.65546 0.851953 0.0 0.61934 0.625781 0.989966 1.0 0.999993
+frac 0.8 12 median normalized by free 0.855545 0.455795 0.0 0.49453 0.49999 0.999985 0.997887 0.999975
+frac 1.25 9 median normalized by free 1.0 0.0 0.0 0.987783 0.999953 1.0 0.977276 0.999986
+frac 3.5 9 median normalized by free 1.0 0.0 0.0 0.951188 0.999953 1.0 0.883942 0.999986
+1024 Counter({'full_capped': 21, 'early_capped': 15, 'unipolar': 15, 'full_balanced': 15, 'early_balanced': 12, 'hidden': 6})
+positive 78 zero 6 max relative grid deviation 3.338871278296879e-05
+null min,median,max, <.95, <.999, zero 0.0 0.6265433438175316 1.0000000000004543 51 51 3
+unipolar min,median,max, <.95, <.999, zero 0.0 0.9695692199194381 0.999999998304014 36 51 18
+constant min,median,max, <.95, <.999, zero 0.0 0.0 0.9995707793353563 54 66 42
+reference min,median,max, <.95, <.999, zero 0.0 0.5085858862692059 0.999756937528791 58 77 15
+frozen min,median,max, <.95, <.999, zero 0.0 0.9987716359992644 0.9999999966095102 27 39 15
+menu min,median,max, <.95, <.999, zero 0.7565856811982323 0.999999889459671 1.0000000000004543 6 18 0
+sample min,median,max, <.95, <.999, zero 0.6980055083371269 0.9999997436840309 1.000000000000001 2 23 0
+average min,median,max, <.95, <.999, zero 0.999972311868848 0.9999996849412072 0.9999999991135552 0 0 0
+frac 0.02 12 median normalized by free 0.49808 0.999915 0.999477 0.498105 0.999822 0.999996 1.0 1.0
+frac 0.1 12 median normalized by free 0.485986 0.997509 0.984547 0.485078 0.994712 0.99987 1.0 1.0
+frac 0.25 12 median normalized by free 0.519926 0.978429 0.863951 0.51822 0.952561 0.998847 1.0 1.0
+frac 0.5 12 median normalized by free 0.655472 0.851965 0.0 0.619377 0.625824 0.989977 0.999999 1.0
+frac 0.8 12 median normalized by free 0.855513 0.455856 0.0 0.494541 0.499999 0.999997 0.999803 0.999999
+frac 1.25 9 median normalized by free 1.0 0.0 0.0 0.987758 0.99997 1.0 0.996432 0.999999
+frac 3.5 9 median normalized by free 1.0 0.0 0.0 0.951131 0.99997 1.0 0.985825 0.999999

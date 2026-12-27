@@ -1,0 +1,8 @@
+PASS 27 cases 105 LPs 24 positive cases
+Regimes {'full_balanced': 2, 'early_balanced': 13, 'hidden': 3, 'unipolar': 3, 'full_capped': 2, 'early_capped': 4}
+main finest grid, positive count 8 max relative deviation 0.0006056940059164138
+zoom finest grid, positive count 3 max relative deviation 0.003279882617626202
+test finest grid, positive count 13 max relative deviation 8.641374463359547e-06
+3-point continuous log-log slope 2.9994699031830447
+main03 {'switch_elapsed': '0.1177154219404579007667', 'stop_elapsed': '0.2576912536130750350857', 'energy': '0.06442281340326875877143', 'score': '0.00001295768225918481743307'}
+Floating-point cross-checks only. The Lean proofs are independent.

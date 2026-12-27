@@ -1,0 +1,13 @@
+constant minimum, median, count below 95 percent 0.0 0.0 54
+reference minimum, median, count below 95 percent 0.0 0.5085858862692059 58
+null minimum, median, count below 95 percent 0.0 0.6265433438175316 51
+unipolar minimum, median, count below 95 percent 0.0 0.9695692199194381 36
+frozen minimum, median, count below 95 percent 0.0 0.9987716359992644 27
+menu minimum, median, count below 95 percent 0.7565856811982323 0.999999889459671 6
+sample minimum, median, count below 95 percent 0.6980055083371269 0.9999997436840309 2
+average minimum, median, count below 95 percent 0.999972311868848 0.9999996849412072 0
+grid average min median max 0.0 0.9417041076657707 0.998380715979447
+grid corrected min median max 0.9903102053978654 0.9995192508696424 0.9999860661082918
+held average min median max 0.0 0.9398843440234221 0.9970171424246739
+held corrected min median max 0.9732896755920414 0.99680578071518 0.9993605924085098
+PASS. 52 Lean modules and 184 reports. 84 factorial, 96 random and 48 targeted cases. Folded results verified.

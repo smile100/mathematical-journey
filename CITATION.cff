@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+message: "Cite this research archive by project name, version and commit. The manuscript is an anonymous draft."
+title: "Mathematical Journey — 01. Robust terminal discrimination of two oscillator models"
+authors:
+  - name: "Mathematical Journey"
+version: "0.1.0"
+abstract: "Lean 4 proof sources, an anonymous research manuscript, numerical checks and a spring–mass study of robust discrimination with bounded actuator gain drift."
+keywords:
+  - optimal control
+  - model discrimination
+  - Lean 4
+  - reproducibility

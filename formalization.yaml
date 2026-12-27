@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Mathematical Journey 01 — DriveLab 07"
+  description: "Robust terminal discrimination between two undamped oscillator models with bounded gain drift."
+  authors: ["Anonymous project contributor(s)"]
+  license: "No open license granted"
+sources:
+  - title: "One reversal suffices for robust terminal discrimination of two oscillator models"
+    type: "paper"
+    id: "01-robust-oscillators/theory/DriveLab-07.pdf"
+    location: "Manuscript 07, Theorems 1 and 5. See also Supplement S5."
+    relationship: "formalizes"
+    note: "Anonymous draft. No external peer review reported."
+classification:
+  arxiv: ["math.OC"]
+status:
+  scope: >-
+    The convolution model, gain class, terminal separation, constructive optimizer,
+    secondary energy minimum and selected boundary results. The counts refer to
+    the shipped Lean sources and the recorded Lean 4.19.0 build.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+main_results:
+  - declaration: "Energy.minimum"
+    file: "01-robust-oscillators/theory/lean/Energy.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+  - declaration: "Optimal.one_switch"
+    file: "01-robust-oscillators/theory/lean/Optimal.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+  - declaration: "Optimal.scalar"
+    file: "01-robust-oscillators/theory/lean/Optimal.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+  - declaration: "Rate.value_zero"
+    file: "01-robust-oscillators/theory/lean/Threshold.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+  - declaration: "NullBound.interval"
+    file: "01-robust-oscillators/theory/lean/NullBound.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: "Lean 4.19.0, Mathlib v4.19.0 and an explicit per-module verification script."
+      prompting_notes: "Explore the gain-uncertainty model, search for counterexamples and formalize selected claims."
+  notes: "Substantial AI assistance. A complete record of per-run model identifiers and compute costs was not retained in the research archive."
+fidelity:
+  divergences: >-
+    The formal development starts at the integral model. It does not verify the
+    physical reduction from the ODE, typeset text, literature priority, numerical
+    algorithms, tables or conclusions about hardware. The formal value uses a
+    supremum of achievable uniform lower bounds. See Supplement S5.
+  review:
+    status: "agent-reviewed"
+    notes: "Archived axiom log and source structure checked. Independent review of the correspondence to the natural-language theorem is welcome. No Comparator certificate claimed."

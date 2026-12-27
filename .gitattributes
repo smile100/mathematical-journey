@@ -1,0 +1,4 @@
+# Research snapshots use fixed bytes, including the original CSV line endings.
+* -text
+*.pdf binary
+*.svg diff

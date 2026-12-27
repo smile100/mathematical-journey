@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Check archived proof log and recount numerical results
@@ -21,17 +21,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: 01-robust-oscillators/theory/lean
-          auto-config: false
-          use-github-cache: false
-          use-mathlib-cache: false
+      - name: Install Elan for the project toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Recompile modules and inspect new axiom reports
         shell: bash
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: "1"
         run: |
           set -euo pipefail
           bash 01-robust-oscillators/theory/lean/verify.sh | tee "$RUNNER_TEMP/lean.log"

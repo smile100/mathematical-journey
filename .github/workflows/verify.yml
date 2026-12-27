@@ -1,0 +1,38 @@
+name: Check research artifacts
+'on':
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check archived proof log and recount numerical results
+        run: python3 tools/check.py
+  proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: 01-robust-oscillators/theory/lean
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Recompile modules and inspect new axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash 01-robust-oscillators/theory/lean/verify.sh | tee "$RUNNER_TEMP/lean.log"
+          python3 tools/check.py --lean-log "$RUNNER_TEMP/lean.log"

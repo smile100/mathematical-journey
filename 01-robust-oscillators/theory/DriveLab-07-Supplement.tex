@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\newcommand{\edition}{Supplement \enspace / \enspace 07}
+\input{style}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\hdr{Supplement to One reversal suffices for robust terminal discrimination of two oscillator models}{Boundary estimates, conditional readout, experiments and proof index}
+
+\section{Two quantitative estimates near cancellation}
+We use the notation of the manuscript. In particular, $a=1-\rho$, $h=1+\rho$, $U=X+Y$, $d=(X-Y)/U$, $\Delta=z^2-w^2$, $\rho\ge d(T)$, $A=a/(1-d(T))\in(0,1]$, $\varepsilon=A d'(T)-L>0$, and $\kappa=A\Delta/200$. The layer below is located at the \emph{start} of actuation in physical time. Its width in remaining time is measured back from $r=T$.
+
+\subsection*{A lower bound from a pair of adjacent intervals}
+For any admissible $f,g$, let $F=Xf-Yg$ and $Q=X/Y=(1+d)/(1-d)$ on $(0,T]$. For $0<x<y\le T$,
+\begin{align*}
+ \frac{F(y)}{Y(y)}-\frac{F(x)}{Y(x)}
+  &\ge a(Q(y)-Q(x))-L(y-x)(1+Q(x))\\
+  &=\frac{2[a(d(y)-d(x))-L(y-x)(1-d(y))]}
+           {(1-d(x))(1-d(y))}.
+\end{align*}
+Here the increment of $Q$ multiplies $f(y)$ and the increment of $f$ multiplies $Q(x)$. The kernel lemma implies $d'\le1$, $d(T)\le4/5$, and $L\le1$. If $T-x\le\varepsilon/20$, the secant slope differs from $d'(T)$ by at most $\varepsilon/20$ and $d(T)-d(y)\le\varepsilon/20$. As
+\[
+ a d'(T)-L(1-d(T))=\varepsilon(1-d(T))\ge\varepsilon/5 ,
+\]
+the bracket divided by $y-x$ is at least $\varepsilon/10$. The displayed difference is at least $(\varepsilon/5)(y-x)$.
+
+Take $\delta=T\varepsilon/40$ and use $u=-T/(6Y)$ on $(T-2\delta,T-\delta]$, $u=T/(6Y)$ on $(T-\delta,T]$, and zero elsewhere. Since $\varepsilon\le1$, $Y(r)\ge(67/75)r>T/3$ on the active interval. Moreover $2\delta\le\varepsilon/20$. Pairing the integrals at $x$ and $x+\delta$ gives
+\[
+ J(u,f,g)\ge T\varepsilon\delta^2/30 = T^3\varepsilon^3/48000 .
+\]
+This feasible command is used for a lower estimate only.
+
+\subsection*{An upper bound from common masking}
+Write $D_0=A d$ and $\ell=2\varepsilon/\kappa<T$. Set
+\[
+ P(r)=\max\{D_0(r),D_0(T)-L(T-r)\}.
+\]
+The second derivative of $D_0$ is at least $\kappa$, so
+$D_0(T)-D_0(r)\le (L+\varepsilon)(T-r)-\kappa(T-r)^2/2$.
+The line can therefore dominate only on $[T-\ell,T]$. By convexity the set on which it dominates is an interval ending at $T$. Before this interval $D_0$ has derivative at most $L$, by comparison with its secant to $T$. Hence $P$ is nondecreasing and $L$-Lipschitz. The tangent inequality at $T$ gives $0\le P-D_0\le\varepsilon\ell$. Since $0\le P\le A d(T)$, the gains $A-P,A+P$ are feasible. Their residual is $U(D_0-P)$. Using $U\le2T$ and $T\le1$ yields $|J|\le\varepsilon\ell^2=4\varepsilon^3/\kappa^2$ for every command. The constants are conservative. No asymptotic leading coefficient is asserted.
+
+\section{A fixed prefix of unordered reports}
+In this section $w^2=0.5$, $z^2=0.605$ and $T=0.8$. Two particles in a given model share the frequency and the gain. At times $0,T,2T$ we see only an unordered pair of reported positions with multiplicity. Each scalar reporting error has absolute value at most $\nu$. The particles evolve freely to $T$ and are driven by the same command thereafter. Both hypotheses must account for the fixed reports $\{\pm p\},\{\pm q\}$, with
+\[
+ B=2\cos(wT),\quad D=2\cos(zT),\quad q=1/2,\quad
+ p=(B-D)q/2,\quad H=4+B+D .
+\]
+An admissible initial state has $1/3\le\sqrt{x(0)^2+\dot x(0)^2}\le4/3$. This is a bound on the initial phase-space state. The upper and lower models may use different pairings.
+
+\paragraph{Necessity of overlap of the centers.}
+Eliminating the initial velocity gives $x(2T)=B x(T)-x(0)+\int Xu f$ in the low-frequency model and the corresponding formula with $D,Y,g$ in the other model. For any pairing, the mean of each reported prefix is zero. The mean of the last report must lie within $(2+B)\nu$ of the low-model translation and within $(2+D)\nu$ of the high-model translation. These intervals are outer bounds under the annulus constraint. If $H\nu<V$, the pulse of the main theorem excludes a common report for every allowed pair of gains.
+
+\paragraph{Sufficiency, including equality.}
+For any legal command the minimum absolute translation difference is attained by compactness and boundedness of the convolution. It is at most $V$. Also
+\[
+  V\le\half\int_0^T(X-Y)\le (z^2-w^2)T^4/48=0.000896 .
+\]
+The second inequality follows from $X-Y=\int_w^z [\sin(vr)-vr\cos(vr)]/v^2\dd v\le\Delta r^3/6$, using $\sin t-t\cos t=\int_0^t y\sin y\dd y\le t^3/3$.
+When $H\nu\ge V$ use $\nu'=\min(\nu,0.01)$, still satisfying $H\nu'\ge V$. Pair $p$ with $q$ in the low model and $-p$ with $q$ in the high model, and reverse signs for the second particle. Their free terminal half-spacings agree because $Bq-p=Dq+p$. For each track the three independent errors fill an entire interval of radius $(2+B)\nu'$ or $(2+D)\nu'$ before enforcing the annulus. The two intervals for each sign intersect. In particular one can take a common center in the overlapping center intervals and add and subtract the shared half-spacing.
+
+It remains to lift these errors to physical states. Since $0<p<0.1$, initial positions have absolute value at most $0.11$. The true second positions have absolute values between $0.49$ and $0.51$. Both kernels at $T$ lie in $[0.747,0.8]$ by the cubic sine bound. Solving the first free step gives
+\[
+  0.38/0.8\le |\dot x(0)|\le 0.62/0.747 .
+\]
+These bounds imply the annulus. A common report is feasible even at equality. For any deterministic estimator of squared frequency, the error on at least one of the two explanations is at least $(0.605-0.5)/2=0.0525$. This argument provides a two-point obstruction and gives no error rate for estimating an arbitrary frequency.
+
+\section{Numerical diagnostics and comparison protocol}
+\subsection*{Independent discretizations}
+The continuous design uses 55-decimal-digit arithmetic and 92 bisection steps per solve. In the nondegenerate case the code first seeks $s=0$ with either $e=T$ or $G=h$. If the secant condition fails, it brackets a zero of the secant residual using its limiting value at $R$. Every accepted nondegenerate tuple is checked against both area equalities and both endpoint conditions. These are numerical tests. The code does not certify a root for every possible floating-point parameter.
+
+The first suite uses trapezoidal weights at $r_i=iT/N$. The zero-response node may be omitted by extending the first retained gain backwards as a constant. The second suite uses midpoints $r_i=(i-1/2)T/N$ with $k=T/N$, and solves
+\begin{equation}\label{lp}
+ \min_{f_i,g_i,\beta}\frac{k}{2}\sum_{i=1}^N|X_i f_i-Y_i g_i+\beta Y_i|,
+ \qquad
+ a\le f_i,g_i\le h,\quad
+ |f_{i+1}-f_i|,|g_{i+1}-g_i|\le Lk .
+\end{equation}
+Setting $\beta=0$ gives the unrestricted benchmark. A free $\beta$ imposes the single equality $\sum_iY_i u_i=0$ on the maximizing command, by finite linear programming duality. The absolute values are epigraph constraints. The difference of their two multiplier vectors, divided by two with appropriate sign, recovers an input. For each such input and for each comparator, two additional linear programs directly minimize the signed payoff and its negative over the gain arrays. If their respective minima are $m_+,m_-$, the reported guarantee is $\max(0,m_+,m_-)$. No contact point or pulse shape is given to the benchmark solver. The gain variables are shifted by $a$ and scaled in units of $10^{-3}$. SciPy's HiGHS dual simplex method uses primal and dual feasibility tolerances $10^{-10}$. The numerical checks do not establish interval enclosures.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=.96\linewidth]{fig/check.pdf}
+\caption{Left, stop-only score in the main example for active durations up to $0.51$. A negative score is a lower bound. Right, largest relative deviation from the continuous calculation among positive cases within each trapezoidal-grid group.}
+\end{figure}
+
+
+\subsection*{Parameter sets and safeguards against favorable selection}
+The original trapezoidal suite contains ten rate settings for $(w^2,z^2,T,\rho)=(0.5,0.605,0.8,0.02)$, three closer to cancellation, and fourteen changes of physical parameters. The first and third groups use $N=128,512,1024,2048$ and the second $N=1024,2048,4096$. All cases including zeros are in \nm{comparison.csv}. The three additional relative gaps $1-L/L_c$ are $0.0125$, $0.00625$, $0.003125$. The computed separations are $1.67062\times10^{-9}$, $2.08930\times10^{-10}$, $2.61226\times10^{-11}$. The log-log slope $2.99947$ is a diagnostic only.
+
+The midpoint suite crosses the following factors, with $L_R$ evaluated separately for every amplitude.
+\[
+\begin{aligned}
+(w^2,z^2,T)&\in\{(0.5,0.605,0.8),(0.12,0.94,0.68),(0.83,0.95,0.41)\},\\
+\rho/d(T)&\in\{0.02,0.10,0.25,0.50,0.80,1.25,3.50\},\\
+L/L_R&\in\{0,0.35,0.75,1.15\}.
+\end{aligned}
+\]
+Each frequency triple contributes 26 positive and two zero cases. Relative performance is reported only for positive cases. The largest relative difference between the free game and continuous formula is $0.05271\%$ at $N=256$ and $0.00334\%$ at $N=1024$. The largest absolute recovered-command gap over both meshes and both LP variants is $5.30\times10^{-17}$ or less. These descriptive results of a deterministic design have no population sampling interpretation.
+
+The five comparators are constructed for this model. We do not label them as implementations of five published solvers. The positive peak and a fixed full-length balanced reference require no parameter tuning. The reference uses the response of squared frequency $0.75$. A stronger comparator solves the entire grid game subject only to nominal high-response cancellation. A fourth uses $s=b=R$. A fifth sets $s=0$ and $b=\min\{R,B(0)\}$ as if the gains were constant. All continuous comparator shapes are converted to exact command averages on each time cell. The best-of-five result uses all five evaluated guarantees. It is deliberately favorable to the competing rules and has a higher evaluation cost. No running-time advantage is inferred.
+
+The nearest-clock implementation samples the analytic pulse at midpoints, equivalent to rounding its two transitions to nearby cell boundaries with a prescribed tie convention. The cell-average implementation uses the fraction of each cell covered by each phase. Both are evaluated in the same grid game. Selecting between the two after seeing their score is not part of the proposed rule.
+
+\subsection*{Random sensitivity study}
+After the factorial experiment, we drew 96 additional cases with NumPy seed 20261225. Draw $z^2$ uniformly in $[0.25,1]$, $w^2/z^2$ in $[0.1,0.92]$, $T$ in $[0.32,0.8]$, $\log(\rho/d(T))$ in $[\log 0.02,\log 3.5]$ and $L/L_R$ in $[0.01,1.15]$, independently. The mesh has $N=512$. Of 89 positive cases the best of five falls below $95\%$ of the grid optimum twice, with median $0.999939$ and minimum $0.885957$. For cell averages the corresponding count is one, median $0.9999994$ and minimum $0.770963$. Seven positive cases fall below 95\% after simple rounding, including four zeros. The largest relative difference of the free LP from the continuous score is $1.109\%$ rounded upward.
+
+\section{An exploratory clock correction}
+The worst cell-average case, zero-based row 72 in \nm{randomized.csv}, has $\rho/d(T)\simeq1.8143$, $L/L_R\simeq0.98079$ and $V\simeq7.23435\times10^{-9}$. Here $e=T$. Holding the continuous stopping time fixed, let $t_i$ be the active fraction of cell $i$ in remaining time. Write $Y_i=Y(r_i)$ and $M=\sum_j Y_jt_j/2$. Allocate positive command from largest remaining time downwards by
+\[
+   p_i=\min\left\{t_i,\ \max\left(0,\frac{M-\sum_{j>i}Y_jt_j}{Y_i}\right)\right\},
+ \qquad u_i=p_i-t_i/2 .
+\]
+The allocation fills half the active $Y$ mass in the grid and uses no LP solution. This is a numerical implementation for the full-balance regime only. It imposes a constraint that Proposition~7 of the main text warns against at small radii.
+
+\begin{table}[htb]\centering\small
+\caption{Post hoc refinement of the selected case. Columns two to four divide by the free grid value. The final column compares the grid optimum with the continuous score.}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & Nearest & Cell average & Weighted & Free / continuous \\\midrule
+256 &0&0.823024&0.984738&0.982970\\
+512 &0&0.770963&0.999625&0.988916\\
+1024 &0&0.958820&0.999519&0.996382\\
+2048 &0&0.975585&0.999992&0.998684\\
+4096 &0&0.994568&0.999998&0.999443\\\bottomrule
+\end{tabular}
+\end{table}
+
+A separate stress panel uses 48 new draws with seed 20261226. Keep the first three random ranges, draw $\rho/d(T)$ uniformly in $[1.1,3.5]$ and $L/L_R$ uniformly in $[0.95,0.99]$. These choices deliberately target the high-amplitude near-cancellation regime. At $N=512$ the smallest grid optimum is approximately $1.07\times10^{-10}$. Rounding gives zero in all 48 cases. Cell averages have median ratio $0.941704$ and two zeros. The weighted rule gives median $0.999519$, minimum $0.990310$, and improves over averaging on all 48 inputs. The $Y$-null LP reaches the full grid value to numerical precision throughout this panel. The weighted rule offers a way to implement the analytical schedule, without beating that LP. There is no theorem that the correction is optimal on a grid.
+
+
+\subsection*{Continuous gains within clock cells}
+A grid comparison alone can overstate performance. We repeated the selected five meshes and the extra panel using the continuous kernels and a command held constant within each time cell. To evaluate gain extrema, fix a pivot $p$ separating negative and positive command values in remaining time, so $u(r)(r-p)\ge0$. For fixed $k=f(p)$, the feasible profile
+\[
+ f_k(r)=\max(a,\min(h,k-L(r-p)))
+\]
+minimizes $\int Kfu$ whenever $K\ge0$. The Lipschitz bound and box imply $f_k\ge f$ to the left and $f_k\le f$ to the right. Multiplying by the signed command gives the result, and $2-f_{2-k}$ gives the maximum. Both clipped ramps satisfy the original constraints. This argument reduces each signed extremum to a scalar optimization over $[a,h]$. As before, the two hypotheses choose their gains separately.
+
+We split at all command and ramp breakpoints, use 12-point Gauss--Legendre quadrature on each piece, and minimize the scalar objective in normalized height, also evaluating both endpoints. This yields numerical estimates of the continuous guarantee of each held command. The denominator below is the continuous optimum $V$, not the midpoint LP. The weighted rule at $N=512$ on the selected case attains a ratio of $0.992489$. The table reports the 48 additional cases only.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Held implementation & Minimum & Median & Maximum & Zeros\\\midrule
+Nearest clock edges&0&0&0&48\\
+Cell-average command &0&0.939884&0.997017&2\\
+Weighted allocation &0.973290&0.996806&0.999361&0\\\bottomrule
+\end{tabular}
+\end{center}
+Even constant gains allow overlap for 36 of the 48 rounded schedules by the two-moment test in \nm{hold.csv}. These remain idealized computations. The grid and held-input comparisons use different feasible sets. No accuracy guarantee for quadrature, saturation delays, finite slew rates, or hardware is implied.
+
+\clearpage\section{Formal scope and reproduction}
+Lean 4.19.0 with Mathlib v4.19.0 checked the source modules. The build log contains 52 module checks and 184 explicit axiom reports including supporting lemmas. Each lists only \nm{propext}, \nm{Classical.choice} and \nm{Quot.sound}. The following index separates statements from associated numerical or expository steps.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}@{}}
+\toprule
+Statement & Entry points in the archive \\\midrule
+Model and value & \nm{Rate.Window}, \nm{Rate.Law}, \nm{Rate.legal}, \nm{Rate.levels}, \nm{Rate.value}\\
+Kernel and balances & \nm{Rate.speed}, \nm{Solve.strict\_d}, \nm{Arc.spec}, \nm{Mass.spec}, \nm{Formula.moment\_eq}\\
+Lower and upper bounds & \nm{Envelope.lower}, \nm{Witness.exists\_pair}, \nm{Saddle.optimal}, \nm{Formula.exact}\\
+Selection and contact & \nm{Solve.choose\_iff}, \nm{Solve.largest}, \nm{LastZero.start}, \nm{Cross.exists\_switch}, \nm{Solve.realize}\\
+Theorems 1 and 5 & \nm{Optimal.one\_switch}, \nm{Optimal.scalar}, \nm{Optimal.dominates}, \nm{Energy.minimum}\\
+Secondary minimization & \nm{Saturation.strict}, \nm{Saturation.saturation}, \nm{Energy.contact}, \nm{Energy.one\_way}, \nm{Energy.off}\\
+Corollary 6 and Proposition 7 & \nm{Optimal.stop\_only}, \nm{NullBound.null\_pulse}, \nm{NullBound.bound}, \nm{NullBound.strict}, \nm{NullBound.exclude}, \nm{NullBound.interval}\\
+Boundary and sensor & \nm{Rate.value\_zero}, \nm{Rate.cubic}, \nm{Attain.all\_frame\_floor}, \nm{ReadoutPulse.best\_sensor}\\
+Held-command gain extrema & \nm{Hold.feasible}, \nm{Hold.mirror}, \nm{Hold.extremes}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Lean value is the supremum of achievable uniform absolute lower bounds. The formal energy minimum is over all commands achieving this absolute value, not just positive-sign strategies. For Proposition 7, the checked comparison is $B_0<(aI_X-hI_Y)/2$, including strictness at zero and an open neighborhood. The explicit expression for $\rho_*$ in the paper rearranges this inequality. The proof uses a positive rescaling of $X-kY$. No decimal threshold is asserted by the prover.
+
+Formalization starts at the convolution, gain constraints and free response. The ODE interpretation, Sion and norm discussion, literature assessment, discretizations, weighted clock heuristic, optimization software and numerical tables are not machine-proved. The quoted classical reductions are not used as extra Lean axioms. See \nm{README.md} for commands, software versions, seeds and output files.
+\end{document}

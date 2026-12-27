@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\newcommand{\edition}{Manuscript \enspace / \enspace 07}
+\input{style}
+\begin{document}
+\hdr{One reversal suffices for robust terminal discrimination of two oscillator models}{An exact pulse construction under amplitude- and rate-bounded gain drift}
+\noindent\key{Abstract.}
+A peak-limited command drives one of two undamped oscillator models. Each explanation of the terminal observation admits its own unknown actuator gain with prescribed amplitude and Lipschitz bounds. We maximize the worst absolute difference of the two forced terminal displacements. On a short observation window a maximizing command can be chosen to apply the positive peak, then the negative peak, then zero, with possibly empty phases. This command also minimizes integrated squared command among all maximizers. Two weighted balance equations and a common contact condition construct a least favorable pair of gains. The construction gives a scalar maximization with a monotone inner equation. Above an explicit amplitude threshold only the stopping time is needed. In contrast, for a positive interval of small uncertainty radii, every command nulling the nominal high-frequency response is suboptimal. We give an exact cancellation threshold, cubic bounds near it, and a two-particle interpretation. Lean proofs and independent grid computations accompany the analysis.
+
+\medskip\noindent\textbf{Keywords.} Active model discrimination, worst-case input design, bounded gain drift, saddle point, support saturation.
+
+\section{What must the input accomplish?}
+Consider an actuator with imperfect calibration. A short pulse can be used to tell two candidate oscillation frequencies apart. A gain that drifts during the pulse can reproduce part of the effect of changing the frequency. Even the decision to stop early therefore depends on the uncertainty model. Our question is whether a complicated excitation can guarantee more separation than a pulse with one reversal.
+
+Active fault diagnosis has long used optimized test signals, including bang-bang designs \cite{review}. Analytic discrimination inputs from the maximum principle \cite{keesman}, guaranteed separation from a single measurement \cite{rudolph}, and globally robust test design \cite{hale} all predate this study. Continuous-time auxiliary signal design with structured uncertainties can also be approached through quadratic bounds \cite{campbell}. Active estimation of multiplicative faults \cite{gleizer} and multistage discrimination \cite{niu} address different observation and decision structures. In a biological example, Liu et al.\ compare a continuous control with a restricted on/off control numerically \cite{liu}. Here both the gain profile and the command range over functions. We seek a switching bound that holds at a global optimum.
+
+The distinction matters because even a pair of positive impulse responses need not give a single crossing after multiplication by uncertain gains. A nominal switching rule for a fixed pair of gains need not survive a new worst-case choice. We construct the gains and the command together. Their common zero-residual interval also explains why minimum command energy can be characterized after separation has been maximized.
+
+\section{Problem and main result}\label{sec:problem}
+For the forced part of $\ddot x+v^2x=h(t)q(t)$ over $[0,T]$, use remaining time $r=T-t$, $u(r)=q(T-r)$, $f(r)=h(T-r)$. We take the terminal convolution as the observation model. There are two candidate frequencies $w,z$. Throughout,
+\begin{equation}\label{range}
+ 0<w<z\le1,\quad 0<T\le4/5,\quad 0\le\rho<1,\quad L\ge0 .
+\end{equation}
+The bounds are dimensionless and sufficient for the curvature estimates below. Put $a=1-\rho$, $h=1+\rho$ (henceforth $h$ denotes the upper bound). Define
+\[
+ X(r)=\sin(wr)/w,\quad Y(r)=\sin(zr)/z,\quad
+ \GG=\{f:[0,T]\to[a,h]:\Lip(f)\le L\}.
+\]
+There is no known calibration at either endpoint. The competing hypotheses can use different $f,g\in\GG$. Positive separation is equivalent to disjoint sets of forced terminal displacements. This tests raw terminal positions directly only when the free contributions coincide or have been removed. A gain shared \emph{across} both hypotheses would give a different game. Let $\UU$ consist of integrable commands with $|u|\le1/2$ everywhere. There is no further energy or slew-rate constraint. Write
+\begin{equation}\label{game}
+  F_{f,g}=Xf-Yg,\qquad
+  J(u,f,g)=\int_0^T F_{f,g}u\dd r,\qquad
+  V=\sup_{u\in\UU}\min_{f,g\in\GG}|J(u,f,g)|.
+\end{equation}
+For $0\le s\le b\le T$ set
+\begin{equation}\label{pulse}
+ u_{s,b}(r)=
+ \begin{cases}
+  0 & 0\le r\le s,\\
+  -1/2 & s<r\le b,\\
+  1/2 & b<r\le T .
+ \end{cases}
+ \qquad E(u)=\int_0^T u(r)^2\dd r .
+\end{equation}
+Thus the physical clock sees a reversal at $T-b$ and a stop at $T-s$, with the appropriate phases removed when their lengths vanish.
+
+\begin{thm}[Structure and secondary energy]\label{main}
+Under \eqref{range} there exist $s,b$ as in \eqref{pulse} such that
+\[
+  J(u_{s,b},f,g)\ge V\quad(f,g\in\GG).
+\]
+For this choice, every $v\in\UU$ with $\min_{f,g}|J(v,f,g)|=V$ satisfies
+\[
+    u_{s,b}^2\le v^2\quad\text{a.e.},\qquad E(v)\ge E(u_{s,b})=(T-s)/4 .
+\]
+\end{thm}
+This is a lexicographic statement. It does not minimize energy for an arbitrary smaller target. The primary objective has no sparsity penalty, unlike maximum hands-off control \cite{hands}. No uniqueness assumption is needed.
+
+\paragraph{Classical reductions.}
+For fixed $u$, the possible signed outputs form a compact interval by convexity and Arzel\`a--Ascoli. Reversing $u$ reverses that interval, and $u=0$ is allowed. Hence maximizing worst absolute separation is equivalent to maximizing the minimum signed separation. Sion's minimax theorem \cite{sion}, applied with the compact gain side in the uniform norm and commands in their image in $L^1$ modulo null sets, yields
+\begin{equation}\label{dual}
+ V=\frac12\min_{f,g\in\GG}\int_0^T |Xf-Yg|\dd r.
+\end{equation}
+An essentially bounded command can be modified on a null set to meet the pointwise bound. The payoff is separately continuous and affine and the inner maximizer can follow the sign. Alternatively, centering the gain box gives, for each command,
+\[
+ \min_{f,g}|J|=\left(\left|\int_0^T(X-Y)u\dd r\right|-
+       N(Xu)-N(Yu)\right)_+,\qquad
+ N(k)=\sup_{|\phi|\le\rho,\ \Lip(\phi)\le L}\int_0^T k\phi\dd r .
+\]
+This is the two-parameter Kantorovich--Rubinstein support functional \cite{kr}, possibly degenerate. These reductions give useful numerical formulations. Neither selects the minimizing profiles or bounds the sign changes of their residual. The direct proof below does not require a minimax theorem.
+
+\section{Matching two gain profiles}
+Set $U=X+Y$ and $d=(X-Y)/U$ for $r>0$, with $d(0)=0$, and $\Delta=z^2-w^2$.
+\begin{lem}[Kernel geometry]\label{geometry}
+Both kernels are positive on $(0,T]$. The function $d$ is strictly increasing, $d'(0)=0$, $0\le d<1$ and
+\[
+   \Delta/100\le d''(r)\le\Delta\qquad (0<r\le T).
+\]
+\end{lem}
+\begin{proof}
+Let $W=X'Y-Y'X$. Then $W'=\Delta XY$, $W(0)=0$,
+$d'=2W/U^2$ and $d''=2(\Delta XYU-2WU')/U^3$. For $\alpha=67/75$, the cubic sine bound and monotonicity of $\sin t/t$ on the window give $\alpha r\le Y\le X\le r$. Thus $0<W\le\Delta r^3/3$ for $r>0$, and $0<U'\le2$. In the lower estimate the numerator is at least $2\Delta r^3(2\alpha^3-4/3)$ and the denominator at most $8r^3$. For the upper estimate drop the negative term and use $XY\le U^2/4$. The extension at zero follows from $X-Y=O(r^3)$.
+\end{proof}
+
+Choose $0\le s\le b\le c\le e\le T$ satisfying
+\begin{equation}\label{area}
+ \int_s^b X=\int_b^c X,\qquad \int_s^b Y=\int_b^e Y .
+\end{equation}
+We omit the integration variable when clear. Define a score
+\begin{equation}\label{score}
+ 2\Phi(s,b,c,e)=a\int_c^T X-h\int_e^T Y
+ -L\left(\int_s^c |r-b|X+\int_s^e |r-b|Y\right).
+\end{equation}
+All integrals are elementary. For $K_v(r)=\sin(vr)/v$, a balanced loss with right endpoint $j$ equals $M_v(j)+M_v(s)-2M_v(b)$ where $M_v(t)=(\sin(vt)-vt\cos(vt))/v^3$.
+
+\begin{lem}[Lower certificate]\label{lower}
+For any tuple satisfying \eqref{area}, $J(u_{s,b},f,g)\ge\Phi(s,b,c,e)$ for all admissible $f,g$. In particular $\Phi\le V$.
+\end{lem}
+\begin{proof}
+On the negative and positive parts of $[s,c]$, respectively, use
+$f(r)\le f(b)+L(b-r)$ and $f(r)\ge f(b)-L(r-b)$. The coefficient of $f(b)$ cancels by the first balance. On $[c,T]$ use $f\ge a$. For $g$ reverse the inequalities and use the second balance and $g\le h$ on $[e,T]$. Subtraction gives \eqref{score}.
+\end{proof}
+For a single balanced weight the Lipschitz estimate is also the linear-modulus case of the Korneichuk--Stechkin lemma \cite[Lemma 8 in the preprint]{babenko}. The two different right endpoints are essential here. The score can be negative and need not equal the worst absolute separation of an arbitrary pulse.
+
+\begin{lem}[Contact certificate]\label{contact}
+Assume \eqref{area} and $s<b$. Put
+\[
+ C=\frac{a+L(c-b)}{1-d(b)},\qquad G=C(1+d(b))+L(e-b).
+\]
+Suppose
+\begin{align}
+ L(b-s)&\le C(d(b)-d(s)), &&\text{with equality if }s>0,\label{secant}\\
+ G&\le h, &&\text{with equality if }e<T.\label{wall}
+\end{align}
+Then $V=\Phi(s,b,c,e)$ and $u_{s,b}$ satisfies Theorem~\ref{main}.
+\end{lem}
+\begin{proof}
+Define
+\[
+ P(r)=\begin{cases} C d(r)&r<s,\\ C d(b)+L(r-b)&r\ge s,\end{cases}
+ \qquad f_*(r)=C-P(\min(r,c)),\quad g_*(r)=C+P(\min(r,e)).
+\]
+If $s>0$, \eqref{secant} gives a continuous join and convexity gives $Cd'(s)\le L$. For $s=0$, $P(0)\ge0$. Thus $P$ is nonnegative, nondecreasing and $L$-Lipschitz. Since $C-P(c)=a$ and $C+P(e)=G\le h$, the profiles are feasible. All bounds in Lemma~\ref{lower} are equalities for this pair, including the upper tail when it is nonempty.
+
+Write $F_*=Xf_*-Yg_*$. It vanishes on $[0,s]$ (at the origin both kernels vanish). Before clipping, $F_*=U(Cd-P)$. On $(s,b)$ the affine segment of $P$ lies strictly above $Cd$ by \eqref{secant} and strict convexity. Its continuation lies strictly below $Cd$ for $r>b$. Clipping can only increase $F_*$ relative to that continuation. Consequently
+\begin{equation}\label{sandwich}
+ |J(v,f_*,g_*)|\le \int_0^T |F_*v|\le\half\int_0^T|F_*|
+   =J(u_{s,b},f_*,g_*)=\Phi\quad(v\in\UU).
+\end{equation}
+Together with Lemma~\ref{lower} this proves optimality. Every absolute-separation maximizer forces equality in both inequalities. Since $F_*$ is nonzero on $(s,T)$ except possibly at $b$, $|v|=1/2$ there almost everywhere. On $[0,s]$ the constructed pulse vanishes. This proves the pointwise and integral energy comparisons.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{fig/witness.pdf}
+\caption{Contact construction for $(w^2,z^2,T,\rho)=(0.5,0.605,0.8,0.02)$ and $L=0.75L_c$, with $L_c$ defined in \eqref{critical}. The physical clock runs from right to left. The residual is identically zero for $r\le s$. The lower wall of $f_*$ is reached very near $T$. The right panel magnifies the active portion.}
+\label{witness}
+\end{figure}
+
+\section{Reduction to one scalar and existence of contact}\label{sec:scalar}
+Define $R=\max\{b\in[0,T]:d(b)\le\rho\}$. Thus $R=T$ or $d(R)=\rho$. Write
+\[
+ C_R=\frac{a}{1-d(R)},\qquad L_R=C_Rd'(R).
+\]
+This rate describes a change in the construction. When $R<T$ it is not a threshold for zero separation.
+
+\subsection{Parametrization}
+Fix $b\in[0,R]$. Parametrize the common high-frequency mass in \eqref{area}, multiplied by $z^2$, by $x$ in the interval $[0,W_b]$, with
+\[
+ W_b=\min\{1-\cos(zb),\ \cos(zb)-\cos(zT)\}.
+\]
+Use the principal inverse cosine to set
+\begin{equation}\label{width}
+ s=\frac{\arccos(\cos(zb)+x)}z,\quad
+ e=\frac{\arccos(\cos(zb)-x)}z,\quad
+ c=\frac{\arccos(2\cos(wb)-\cos(ws))}w.
+\end{equation}
+Indeed $s\le b\le e$ and $X/Y=(1+d)/(1-d)$ is increasing on $(0,T]$. Comparing the two integrals with the common $Y$ mass gives $\int_s^b X\le\int_b^e X$, so $b\le c\le e$ exists. These formulas are continuous, including at zero mass.
+
+Use the formulas for $C,G$ in Lemma~\ref{contact} also at $s=b$ and write $G(b,x)$ for the resulting height. Define
+\begin{equation}\label{xb}
+ x_b=\max\{x\in[0,W_b]:G(b,x)\le h\},\qquad
+ (s_b,c_b,e_b)=(s,c,e)\big|_{x=x_b}.
+\end{equation}
+At zero mass $G(b,0)=a(1+d(b))/(1-d(b))\le h$. As $x$ grows, $e$ grows strictly and $c$ is nondecreasing. For $L>0$, $G(b,\cdot)$ is strictly increasing, so only one monotone root may be needed. If $L=0$, $x_b=W_b$.
+
+\begin{thm}[Scalar formula]\label{scalar}
+Under \eqref{range},
+\begin{equation}\label{one}
+ V=\max_{0\le b\le R}\Phi(s_b,b,c_b,e_b).
+\end{equation}
+Each maximizing $b$ yields a separation-optimal $u_{s_b,b}$. The contact or degenerate construction in the proof selects a minimum-energy maximizer.
+\end{thm}
+
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{scalar}]
+Every score is at most $V$ by Lemma~\ref{lower}. If it equals $V$, the pulse is optimal. We construct a tuple with equality, keeping track of the secondary objective.
+
+\smallskip\noindent\key{Case 1. $L\ge L_R$.}
+If $R=T$, then $C_R(1-d)$ and $C_R(1+d)$ satisfy both gain constraints by Lemma~\ref{geometry}, and their residual is zero. The choice $s=b=c=e=T$ has score and energy zero. If $R<T$, then $C_R=1$. Use
+\[
+ f_*=1-d(\min\{r,R\}),\qquad g_*=1+d(\min\{r,R\}).
+\]
+The residual vanishes through $R$ and equals $U(d-\rho)>0$ afterwards. For $b=R$ the selected width is zero because $G(R,0)=h$ and $L>0$, or because $R=0$. The one-sided pulse $s=b=R$ attains \eqref{score} for this pair. The argument of \eqref{sandwich} also proves the energy inequality. This covers $\rho=0$ at every rate.
+
+\smallskip\noindent\key{Case 2. $0<L<L_R$.}
+Now $R>0$ and $\rho>0$. The selected width is continuous in $b$. Indeed, any limit along a convergent subsequence is feasible and satisfies either $x=W_b$ or $G(b,x)=h$. Strict monotonicity makes this selection unique. The widths lie in a common compact interval, which proves continuity.
+
+For $0<b<R$ one has $x_b>0$ and $s_b<b$. At $R$ either $W_R=0$ or $G(R,0)=h$, giving $s_R=R$. At each $b$ at least one of $s_b=0$, $e_b=T$, $G(b,x_b)=h$ holds. Near $b=0$ the last two are impossible, so $s_b=0$. Let $b_0$ be the last zero of $s_b$. Then $0<b_0<R$. On $[b_0,R]$ the upper contact condition \eqref{wall} holds, by continuity from the right also at $b_0$.
+
+Write $C_b$ for the selected height $C$ and put
+\[
+ H(b)=C_b[d(b)-d(s_b)]-L(b-s_b).
+\]
+If $H(b_0)\ge0$, take $b_0$. Otherwise Lemma~\ref{geometry} gives
+\[
+ H(b)\ge(b-s_b)\{C_b[d'(R)-\Delta(R-s_b)]-L\}.
+\]
+The braces approach $L_R-L>0$ as $b\uparrow R$. An interior zero of $H$ therefore exists by continuity. Either choice gives \eqref{secant} as well as \eqref{wall}. Lemma~\ref{contact} concludes this case.
+
+\smallskip\noindent\key{Case 3. $L=0<L_R$.}
+Here $x_b=W_b$. Take $s=0$ and $b=\min\{R,\arccos((1+\cos(zT))/2)/z\}>0$. Then either $e=T$ or $d(b)=\rho$ and $G=h$. Both contact conditions hold. This is the capped weighted-median case. No uniqueness or unimodality of the outer optimization was used.
+\end{proof}
+
+\subsection{When the stopping time alone suffices}
+For $0\le s\le T$ put
+\[
+ B(s)=\frac{\arccos((\cos(zs)+\cos(zT))/2)}{z},\qquad
+ K(s)=\frac{\arccos(2\cos(wB(s))-\cos(ws))}{w}.
+\]
+\begin{cor}[Stop-only rule]\label{stop}
+If $\rho\ge d(T)$, then
+\[
+ V=\max_{0\le s\le T}\Phi(s,B(s),K(s),T).
+\]
+Every maximizing $s$ gives a separation-optimal pulse $u_{s,B(s)}$.
+\end{cor}
+\begin{proof}
+For the constructed tuple, if $e<T$ the two gains equal $a,h$ in $(e,T)$ and the residual there is $U(d-\rho)<0$, contrary to its prescribed sign. Thus $e=T$, which also holds in the zero case. The balances give $b=B(s)$ and $c=K(s)$. Lemma~\ref{lower} handles all other candidates.
+\end{proof}
+
+\section{A positive-radius obstruction to nominal balancing}
+The condition $\int_0^T Yu=0$ is useful because it eliminates the effect of a constant high-frequency gain. It holds for every pulse in Corollary~\ref{stop}. We now allow \emph{any} command satisfying this one equality.
+
+\begin{prop}[Uniform exclusion]\label{exclude}
+Let $m=B(0)$, $I_X=\int_0^T X$, $I_Y=\int_0^T Y$ and
+\[
+  B_0=\left|\int_0^T X u_{0,m}\right|,\qquad
+  \rho_*=\frac{I_X-I_Y-2B_0}{I_X+I_Y}.
+\]
+Then $\rho_*>0$. At every $0\le\rho<\rho_*$ and every $L\ge0$, all commands nulling $Y$ have worst absolute separation strictly below $V$.
+\end{prop}
+\begin{proof}
+For $k=X(m)/Y(m)$ the residual $X-kY$ has a single crossing at $m$. If $\int Yu=0$, evaluating at unit gains gives
+\[
+ \min_{f,g}|J(u,f,g)|\le\left|\int Xu\right|
+ =\left|\int(X-kY)u\right|\le\half\int|X-kY|=B_0 .
+\]
+The final equality follows from sign matching and $\int Yu_{0,m}=0$.
+Both halves of the split at $m$ have positive $(X-Y)$ mass. Thus $B_0<\half(I_X-I_Y)$. A constant positive peak guarantees at least $(aI_X-hI_Y)/2$, strictly above $B_0$ for the stated radii.
+\end{proof}
+The bound is sufficient, not a claimed sharp boundary. For the frequencies of Fig.~\ref{witness} it gives $\rho_*\simeq0.00137914$, whereas $d(T)\simeq0.00573657$. A failure at small radii does not imply that balancing fails at every radius below $d(T)$.
+
+\section{Loss of distinguishability}\label{sec:boundary}
+Define
+\begin{equation}\label{critical}
+ \rho_c=d(T),\qquad A=a/(1-d(T)),\qquad L_c=A d'(T).
+\end{equation}
+\begin{cor}[Cancellation and approach to the boundary]\label{cubic}
+$V=0$ exactly when $\rho\ge\rho_c$ and $L\ge L_c$. With $\rho\ge\rho_c$, let $\varepsilon=L_c-L>0$ and $\kappa=A\Delta/200$. When $2\varepsilon/\kappa<T$,
+\begin{equation}\label{bounds}
+   \frac{T^3}{48000}\varepsilon^3\le V\le\frac4{\kappa^2}\varepsilon^3 .
+\end{equation}
+\end{cor}
+\begin{proof}
+The zero case is the first construction in Theorem~\ref{scalar}. With $R<T$ the one-sided pulse starting at remaining time $T$ and ending at $R$ guarantees $\half\int_R^T U(d-\rho)>0$. With $R=T$ and subcritical rate, strict signs in Lemma~\ref{contact} give positivity. For the quantitative bounds, a boundary layer in remaining time has width proportional to $\varepsilon$. A paired pulse there extracts a slope difference of order $\varepsilon$. Conversely two gains can mask the kernels off this layer and leave a residual of order $\varepsilon^2$ inside it. The explicit inequalities with constants are proved in Supplement~S1.
+\end{proof}
+
+For one interpretation, consider two particles with a common gain and no force before the second sample. Locally set $T=0.8$. At times $0,0.8,1.6$, let the squared frequencies be $0.5,0.605$. Put $B=2\cos(0.8w)$, $D=2\cos(0.8z)$, $q=1/2$ and $p=(B-D)q/2$. For the fixed unordered reports $\{\pm p\},\{\pm q\}$, independent absolute errors bounded by $\nu$ in every coordinate of every frame, and initial $(x,\dot x)$ radii in $[1/3,4/3]$, the same selected pulse guarantees disjoint final reports precisely for
+\begin{equation}\label{sensor}
+                  (4+B+D)\nu<V .
+\end{equation}
+Supplement~S2 proves this equivalence including equality on the impossible side. This conditional example uses a particular alias of two unlabelled trajectories. General ensemble reconstruction \cite{zeng} and simultaneous discrimination of a continuum of frequencies are outside the claim.
+
+
+\section{Computational comparisons}\label{sec:tests}
+\paragraph{Continuous example.}
+In Fig.~\ref{witness}, $d(T)\simeq0.00573657$ and $L\simeq0.01086290$. The minimum-energy contact solution switches at elapsed time $0.117715$ and stops at $0.257691$. Its separation is approximately $1.29577\times10^{-5}$ and $E\simeq0.064423$, or $32.21\%$ of $T/4$. The admissible readout error in \eqref{sensor} must be below about $1.77\times10^{-6}$. Attaining the optimum may still leave an impractically small margin. Numerical timings are rounded evaluations, not certified enclosures.
+
+\paragraph{Independent benchmarks.}
+The contact construction was evaluated with 55 decimal digits of working precision. First, 105 trapezoidal-grid linear programs (LPs) over 27 parameter cases checked \eqref{dual}. On the finest grids per case, the largest relative deviation over the 24 positive cases was $0.328\%$, driven by a near-cancellation value of order $10^{-11}$. We also solved a midpoint-grid game with three frequency/window triples, seven relative radii and four relative rates (Supplement~S3). Each of the 84 cases was tested with $N=256,1024$ intervals. The LP sees only the physical parameters and grid, without any bound on the switch count. We evaluate fixed commands under the \emph{same} gain constraints, grid and peak by separate adversarial LPs.
+
+\begin{table}[htb]
+\centering\small
+\caption{Guaranteed grid separation divided by the unrestricted grid optimum, $N=1024$. The six zero cases are excluded. The last column counts ratios strictly below $0.95$ in 78 positive cases.}\label{tab}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Design & Minimum & Median & Count\\\midrule
+Constant positive peak &0&0&54\\
+Full pulse balanced at reference $v^2=0.75$ &0&0.508586&58\\
+Optimal grid input with nominal $Y$ null &0&0.626543&51\\
+Positive peak until $T-R$ &0&0.969569&36\\
+Design assuming $L=0$ &0&0.998772&27\\
+Best of the five for each case &0.756586&1.000000&6\\\midrule
+Contact pulse, nearest clock edges&0.698006&1.000000&2\\
+Contact pulse, cell averages&0.999972&1.000000&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.97\linewidth]{fig/challenge.pdf}
+\caption{A: worst ratio over the three frequency/window triples for the best of five comparators. Off means zero unrestricted separation. B: smallest twelve ratios for each implementation, ordered separately. The cell-average curves almost coincide. All curves use the same amplitude ceiling.}\label{compare}
+\end{figure}
+
+\paragraph{Where does the solution matter?}
+The menu in Table~\ref{tab} gives the comparators the benefit of selecting the largest evaluated guarantee for each instance. Its median is essentially optimal. All six ratios below $0.95$ occur at just two pairs $(\rho/d(T),L/L_R)$, namely $(0.5,0.35)$ and $(0.8,0.75)$, each repeated at three frequency/window triples. At $(w^2,z^2,T)=(0.83,0.95,0.41)$ and the latter pair the best comparator gives $2.7640\times10^{-6}$ versus $3.6532\times10^{-6}$ for the cell averages, a relative increase of $32.17\%$. This is the largest observed gain on this grid. In some other cases cell averaging trails the best comparator slightly. There is no uniform improvement factor.
+
+With $N=256$ one rounded pulse loses its entire positive guarantee. Averaging the pulse on each cell changes only the cells cut by a discontinuity and retains at least $99.96\%$ of the optimum across these 78 positive cases. It requires intermediate amplitudes on those cells. A further 96 randomly drawn cases challenge this favorable observation. Of 89 positive cases at $N=512$, the worst cell-average ratio drops to $0.771$, while the best comparator on that instance reaches the grid optimum to numerical precision. Supplement~S4 reports the mesh sensitivity. The continuous solution does not automatically solve a clock-constrained problem.
+
+An exploratory implementation in Supplement~S4 retains the stop time and allocates half the active high-frequency response mass to each sign, allowing a fractional switch cell. On 48 additional near-cancellation cases with $N=512$, its worst ratio to the grid optimum is $0.99031$. Re-evaluating the held commands against continuously drifting gains gives a lower minimum ratio of $0.97329$ relative to the continuous optimum. These are empirical minima in a targeted stress test, not certified performance bounds.
+
+\section{Discussion}
+The main step is the simultaneous construction of two clipped gain ramps and a common matching pulse. The optimization and certification use the same contact points. This yields an exact benchmark even in regimes where inexpensive designs perform almost as well. The peak support inequality also gives minimum command energy at the maximum separation.
+
+The analysis covers a fixed pair, an undamped short-window kernel, uncertain initial gain, and an ideal command actuator. The error threshold in \eqref{sensor} depends on the particular prefix. No claim is made about a universal clock, statistical information, minimum energy below the optimum, or improvement over a correctly solved unrestricted LP. Extending the construction to other kernels or imposing a slew-rate limit requires additional analysis.
+
+\paragraph{Verification and availability.}
+The supplement indexes the Lean proofs and describes the numerical design. The accompanying archive contains sources, run logs, inputs and outputs. Formal verification starts at the integral model. Modeling choices, literature comparisons and floating-point calculations lie outside it.
+
+\paragraph{Provenance.}
+This research draft was developed with substantial assistance from OpenAI ChatGPT and Codex for mathematical exploration, proof scripts, literature searches, code and writing. Human author review, responsibility for the content, and journal-specific declarations remain pending.
+\input{References}
+\end{document}

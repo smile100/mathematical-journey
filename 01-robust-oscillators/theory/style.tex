@@ -1,0 +1,40 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,xcolor,fancyhdr}
+\usepackage[a4paper,top=26mm,bottom=26mm,left=26mm,right=26mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15354C}
+\definecolor{sea}{HTML}{006B65}
+\hypersetup{colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=sea,pdfauthor={},pdftitle={One reversal suffices for robust terminal discrimination}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Robust terminal discrimination}
+\fancyhead[R]{\footnotesize\sffamily\color{sea}\edition}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research manuscript \enspace / \enspace 25 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.3pt plus .5pt minus .5pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\half}{\tfrac12}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hdr}[2]{{\noindent\sffamily\bfseries\color{ink}\LARGE #1\par}
+\vskip 7pt{\noindent\sffamily\color{sea}\large #2\par}\vskip 12pt}
+\newcommand{\key}[1]{\textsf{\color{sea}\bfseries #1}}
+\newcommand{\nm}[1]{\texttt{\small #1}}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+\widowpenalty=6000
+\clubpenalty=6000
